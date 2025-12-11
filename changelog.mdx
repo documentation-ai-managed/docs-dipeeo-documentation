@@ -1,0 +1,153 @@
+---
+title: Changelog
+description: Track the latest updates, enhancements, and changes to Dipeeo's services and compliance tools.
+---
+
+## Overview
+
+Dipeeo continuously improves its external Data Protection Officer (DPO) services to help you maintain GDPR compliance effortlessly. Review this changelog to see new features, policy updates, and enhancements that secure your data and turn compliance into a competitive advantage. You receive all updates automatically with your fixed monthly subscription.
+
+<Callout kind="info">
+  Subscribe to email notifications for instant alerts on breaking changes and new features. Visit your account dashboard to enable them.
+</Callout>
+
+## Quick Access
+
+<Columns cols={3}>
+  <Card title="Service Updates" icon="zap" href="/docs/services">
+    Explore the latest DPO service enhancements.
+  </Card>
+  <Card title="Compliance Tools" icon="shield" href="/docs/tools">
+    New features for automated GDPR reporting.
+  </Card>
+  <Card title="Policy Center" icon="file-text" href="/docs/policies">
+    Updated templates and regulatory guides.
+  </Card>
+</Columns>
+
+## Recent Updates
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added automated DPIA (Data Protection Impact Assessment) generator for high-risk processing activities.
+- Introduced real-time consent management dashboard with audit trails.
+
+## Improvements
+
+- Enhanced data breach notification workflows to reduce response time by 40%.
+- Optimized reporting engine for faster GDPR compliance audits.
+
+## Bug Fixes
+
+- Fixed intermittent sync issues with external identity providers.
+- Resolved validation errors in custom policy templates.
+
+</Update>
+
+<Update label="2024-09-20" description="v2.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Updated API endpoints for consent records: `/v1/consents` now requires `{tenantId}` parameter.
+- Migrated to new encryption standards; regenerate keys if using legacy setups.
+
+## New Features
+
+- Launched AI-powered compliance scanner that identifies GDPR gaps in your codebase.
+- Added multi-language support for DPO reports (English, German, French).
+
+## Improvements
+
+- Streamlined DSR (Data Subject Rights) request handling with one-click fulfillment templates.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.5.0" tags={["bugfix", "security"]}>
+
+## Security Updates
+
+- Patched vulnerabilities in data export endpoints (CVE-2024-XXXX).
+- Implemented stricter rate limiting on audit log access.
+
+## Bug Fixes
+
+- Corrected mapping errors in cross-border transfer reports.
+- Fixed UI glitches in the mobile compliance dashboard.
+
+## Improvements
+
+- Added bulk import for existing privacy policies.
+
+</Update>
+
+## Upgrade Your Services
+
+Follow these steps to ensure you leverage the latest updates:
+
+<Steps>
+  <Step title="Review Changes" icon="book-open">
+    Check the tags in each update: `{"feature"}` for new capabilities, `{"breaking"}` for required actions.
+  </Step>
+  <Step title="Update Config" icon="settings">
+    Refresh your Dipeeo integration. Use this example configuration:
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const dipeeoConfig = {
+        apiKey: 'YOUR_API_KEY',
+        endpoint: 'https://api.dipeeo.com/v2',
+        autoSync: true,
+        features: { consentManagement: true, dpiaGenerator: true }
+      };
+      ```
+      ```python
+      dipeeo_config = {
+          "api_key": "YOUR_API_KEY",
+          "endpoint": "https://api.dipeeo.com/v2",
+          "auto_sync": True,
+          "features": {"consent_management": True, "dpia_generator": True}
+      }
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Test Compliance" icon="check-circle">
+    Run a full audit in your dashboard to verify everything works.
+  </Step>
+</Steps>
+
+## Historical Notes
+
+<ExpandableGroup>
+  <Expandable title="Older Versions (v1.0.0 - v1.4.0)" default-open="false">
+
+    | Version | Date       | Key Changes                  |
+    |---------|------------|------------------------------|
+    | v1.4.0 | 2024-07-05 | Initial breach response tools |
+    | v1.3.0 | 2024-06-15 | Consent logging improvements |
+    | v1.0.0 | 2024-05-01 | Core DPO service launch     |
+
+    Contact support for migration guides from versions before v1.5.0.
+
+  </Expandable>
+</ExpandableGroup>
+
+<Tabs>
+  <Tab title="Feature Summary" icon="star">
+    Track features by release:
+
+    | Release | Features Added |
+    |---------|----------------|
+    | v2.1.0  | DPIA generator, consent dashboard |
+    | v2.0.0  | AI scanner, multi-language reports |
+  </Tab>
+  <Tab title="Breaking Changes" icon="alert-triangle">
+    Review actions needed:
+
+    - v2.0.0: Update `{tenantId}` in API calls.
+    - Regenerate encryption keys.
+  </Tab>
+</Tabs>
+
+Stay compliant effortlessly with Dipeeo's ongoing enhancements.

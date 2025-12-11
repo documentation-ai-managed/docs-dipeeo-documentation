@@ -1,0 +1,173 @@
+---
+title: GDPR Compliance Guide
+description: Detailed instructions on leveraging Dipeeo's services to meet and maintain GDPR requirements for your business.
+---
+
+## Overview
+
+Achieve GDPR compliance effortlessly with Dipeeo's external Data Protection Officer services. You handle your core business while Dipeeo manages all GDPR obligations, including data mapping, risk assessments, privacy implementations, and breach responses. This guide walks you through key steps using Dipeeo's expertise to turn compliance into a competitive advantage.
+
+<Callout kind="tip">
+  Contact Dipeeo at `contact@dipeeo.com` to schedule your free compliance audit. Our fixed monthly rate covers 100% of your GDPR needs.
+</Callout>
+
+## Core GDPR Principles
+
+GDPR rests on seven fundamental principles. Dipeeo ensures your operations align with each one.
+
+<Columns cols={3}>
+  <Card title="Lawfulness, Fairness, Transparency" icon="shield">
+    Process personal data legally, fairly, and transparently.
+  </Card>
+  <Card title="Purpose Limitation" icon="target">
+    Collect data only for specified, explicit purposes.
+  </Card>
+  <Card title="Data Minimisation" icon="database">
+    Use the minimum necessary data.
+  </Card>
+  <Card title="Accuracy" icon="check-circle">
+    Keep data accurate and up to date.
+  </Card>
+  <Card title="Storage Limitation" icon="clock">
+    Retain data no longer than needed.
+  </Card>
+  <Card title="Integrity and Confidentiality" icon="lock">
+    Protect data with appropriate security.
+  </Card>
+  <Card title="Accountability" icon="users">
+    Demonstrate compliance through records.
+  </Card>
+</Columns>
+
+## Data Mapping and Risk Assessment
+
+Start by mapping your data flows. Dipeeo conducts this for you.
+
+<Steps>
+  <Step title="Identify Data Assets" icon="database">
+    List all personal data you process, such as customer emails and payment details.
+  </Step>
+  <Step title="Map Data Flows" icon="arrow-right">
+    Document how data enters, moves, and exits your systems.
+  </Step>
+  <Step title="Assess Risks" icon="alert-triangle">
+    Evaluate threats like unauthorized access or data leaks.
+  </Step>
+  <Step title="Prioritize Actions" icon="trending-up">
+    Rank risks and implement controls with Dipeeo's guidance.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Start: Identify Data] --> B[Map Flows]
+    B --> C[Assess Risks]
+    C --> D[Prioritize & Mitigate]
+    D --> E[Ongoing Monitoring]
+```
+
+## Implementing Privacy Measures
+
+Tailor measures to your operations. Use Dipeeo's templates for quick setup.
+
+<Tabs>
+  <Tab title="Website" icon="globe">
+    Add a cookie consent banner.
+
+    <CodeGroup tabs="JavaScript,HTML">
+    ```javascript
+    // Consent management script
+    window.addEventListener('load', function() {
+      if (!localStorage.getItem('gdpr_consent')) {
+        showConsentBanner();
+      }
+    });
+
+    function acceptConsent(categories) {
+      localStorage.setItem('gdpr_consent', JSON.stringify(categories));
+      loadCookies(categories);
+    }
+    ```
+    ```html
+    <!-- Consent banner HTML -->
+    <div id="consent-banner" class="fixed bottom-0">
+      <p>We use cookies. <a href="/privacy">Learn more</a></p>
+      <button onclick="acceptConsent(['necessary', 'analytics'])">Accept</button>
+      <button onclick="rejectConsent()">Reject</button>
+    </div>
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Implement data deletion requests.
+
+    <CodeGroup tabs="Swift,Kotlin">
+    ```swift
+    // iOS data deletion
+    func deleteUserData(userId: String) {
+        dataStore.removeAll(for: userId)
+        NotificationCenter.default.post(name: .dataDeleted, object: nil)
+    }
+    ```
+    ```kotlin
+    // Android data deletion
+    fun deleteUserData(userId: String) {
+        dataStore.edit { preferences ->
+            preferences.remove("user_$userId")
+        }
+    }
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Email Marketing" icon="mail">
+    Use double opt-in.
+
+    ```html
+    <!-- Opt-in form -->
+    <form action="/subscribe" method="POST">
+      <input type="email" name="email" required placeholder="your@email.com">
+      <input type="checkbox" name="consent" required>
+      <label>I agree to GDPR-compliant processing.</label>
+      <button type="submit">Subscribe</button>
+    </form>
+    ```
+  </Tab>
+</Tabs>
+
+## Handling Data Breaches and Audits
+
+Respond swiftly to incidents. Dipeeo leads breach notifications and audit preparations.
+
+### Data Breach Response
+
+<Steps>
+  <Step title="Detect & Contain" icon="alert-triangle">
+    Isolate affected systems immediately.
+  </Step>
+  <Step title="Assess Impact" icon="bar-chart">
+    Determine data involved and risks to individuals.
+  </Step>
+  <Step title="Notify Authorities" icon="send">
+    Report to supervisory authority within 72 hours if high risk.
+  </Step>
+  <Step title="Inform Affected Users" icon="users">
+    Notify individuals without undue delay.
+  </Step>
+</Steps>
+
+<Expandable title="Preparing for Audits" default-open="false">
+  Maintain records of processing activities.
+
+  | Requirement | Dipeeo Support |
+  |-------------|----------------|
+  | DPIA Records | Full documentation |
+  | Consent Logs | Automated tracking |
+  | DPO Reports | Quarterly reviews |
+  | Vendor Contracts | DPA templates |
+
+  Schedule your audit simulation with Dipeeo today.
+</Expandable>
+
+<Callout kind="success">
+  With Dipeeo, stay audit-ready and breach-resilient. Achieve compliance in weeks, not months.
+</Callout>
